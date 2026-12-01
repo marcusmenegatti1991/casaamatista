@@ -1203,7 +1203,7 @@
 // ══════════════════════════════════════════════════════════════
 //  CONFIGURACIÓN
 // ══════════════════════════════════════════════════════════════
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRIO6Yw8VIBgDKryr3T3b4tW8QjtN57W-Bt7a3-DVG8OkqLO9gTL8VBmOB3eY7JsvS/exec';
+const SCRIPT_URL = 'https://casa-amatista-api.marcusmenegatti0.workers.dev';
 // Despierta el backend al cargar, para que el primer login no espere el arranque en frio (~1 min).
 try{ fetch(SCRIPT_URL+'?accion=warmup',{method:'GET',mode:'no-cors',credentials:'omit'}).catch(function(){}); }catch(e){}
 const CALENDARIOS = {
