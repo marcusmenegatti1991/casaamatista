@@ -124,6 +124,19 @@ h2.title em{font-style:italic;color:var(--am-300);}
 .place .lbl b{display:block;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--soft);font-weight:500;}
 .place .lbl small{color:var(--muted-2);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.4rem;display:block;}
 .place svg{position:absolute;inset:0;margin:auto;width:56%;height:56%;opacity:.10;stroke:var(--am-200);fill:none;stroke-width:.6;}
+#lugar .grid-place{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem;}
+#lugar .place{aspect-ratio:4/3;}
+#lugar .ctas{margin-top:1.4rem;}
+.place.foto{place-items:end stretch;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s;}
+.place.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.place.foto .lbl{position:relative;padding:.95rem .8rem .5rem;background:linear-gradient(180deg,rgba(24,18,36,0),rgba(24,18,36,.84) 48%);}
+.place.foto .lbl b{font-size:1.02rem;color:#fff;}
+.place.foto .lbl small{margin-top:.15rem;font-size:.64rem;color:#d9cbee;}
+.place.foto:hover,.place.foto:focus-visible{transform:translateY(-4px);box-shadow:0 16px 40px -12px rgba(139,111,181,.7);}
+@media(min-width:761px){body.corridor #lugar .grid-place{--h:clamp(100px,calc((100vh - 436px)/2),250px);max-width:calc(var(--h)*4 + 2.2rem);margin-left:auto;margin-right:auto;}}
+@media(min-width:761px) and (max-height:720px){body.corridor #lugar .ctas{margin-top:.9rem;}body.corridor #lugar .place.foto .lbl b{font-size:.78rem;}body.corridor #lugar .place.foto .lbl{padding:.8rem .5rem .35rem;}}
+@media(max-width:760px) and (max-height:700px){body.corridor #lugar .place{aspect-ratio:3/2!important;}}
+@media(max-width:600px){#lugar .grid-place{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}}
 
 /* ── Contacto ──────────────────────────────────────────────── */
 .contact-card{max-width:620px;margin:2.2rem auto 0;background:var(--card);border:1px solid var(--card-brd);border-radius:24px;padding:clamp(2rem,5vw,3rem);position:relative;overflow:hidden;}
@@ -275,14 +288,17 @@ body.corridor #dots{display:flex;position:fixed;right:clamp(.7rem,2.4vw,1.5rem);
   body.corridor #equipo .tcard .tags{margin-top:.55rem;}
   body.corridor #equipo .tcard .tags a{width:29px;height:29px;}
 
-  /* El lugar: 3 tarjetas lado a lado en móvil */
+  /* El lugar: 2 columnas en móvil */
   body.corridor #lugar h2.title{font-size:1.55rem;}
   body.corridor #lugar .sub{font-size:.78rem;line-height:1.4;margin-top:.5rem;}
-  body.corridor #lugar .grid-place{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.9rem;}
-  body.corridor #lugar .place{aspect-ratio:1/1.2;border-radius:14px;}
+  body.corridor #lugar .grid-place{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.9rem;}
+  body.corridor #lugar .place{aspect-ratio:4/3;border-radius:14px;}
+  body.corridor #lugar .place.foto .lbl{padding:.75rem .3rem .3rem;}
+  body.corridor #lugar .ctas{margin-top:.8rem;}
+  body.corridor #lugar .btn{font-size:.78rem;padding:.6rem 1.1rem;}
   body.corridor #lugar .place svg{width:52%;height:52%;}
   body.corridor #lugar .place .lbl b{font-size:.72rem;line-height:1.15;padding:0 .2rem;}
-  body.corridor #lugar .place .lbl small{font-size:.48rem;letter-spacing:.08em;margin-top:.22rem;}
+  body.corridor #lugar .place .lbl small{font-size:.56rem;letter-spacing:.08em;margin-top:.22rem;}
 
   /* Contacto */
   body.corridor #contacto h2.title{font-size:1.7rem;}
@@ -422,10 +438,14 @@ body.corridor #dots{display:flex;position:fixed;right:clamp(.7rem,2.4vw,1.5rem);
         <h2 class="title">Un espacio pensado <em>para ti</em></h2>
         <p class="sub">Consultorios privados, sala de espera y un taller para actividades grupales. ¿Eres profesional de la salud? También los rentamos por hora, día o mes.</p>
         <div class="grid-place">
-          <div class="place"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><div class="lbl"><b>Consultorio 1</b><small>Foto próximamente</small></div></div>
-          <div class="place"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><div class="lbl"><b>Consultorio 2</b><small>Foto próximamente</small></div></div>
+          <a class="place foto" href="consultorios-3d.html#c_espera"><img src="fotos/3d/recepcion-mini.jpg" alt="Recepción con sillón azul, sillas blancas y barra" width="800" height="600" fetchpriority="low" decoding="async"><div class="lbl"><b>Recepción</b><small>Ver en 3D</small></div></a>
+          <a class="place foto" href="consultorios-3d.html#c_abajo"><img src="fotos/3d/consultorio-abajo-mini.jpg" alt="Consultorio de la planta baja con sillón gris y librero de madera" width="800" height="600" fetchpriority="low" decoding="async"><div class="lbl"><b>Consultorio planta baja</b><small>Ver en 3D</small></div></a>
+          <a class="place foto" href="consultorios-3d.html#c_uno"><img src="fotos/3d/consultorio-1-mini.jpg" alt="Consultorio 1 con sala, escritorio y mesa para niños" width="800" height="600" fetchpriority="low" decoding="async"><div class="lbl"><b>Consultorio 1</b><small>Ver en 3D</small></div></a>
+          <a class="place foto" href="consultorios-3d.html#c_dos"><img src="fotos/3d/consultorio-2-mini.jpg" alt="Consultorio 2 con sillones cafés y escritorio" width="800" height="600" fetchpriority="low" decoding="async"><div class="lbl"><b>Consultorio 2</b><small>Ver en 3D</small></div></a>
+          <a class="place foto" href="consultorios-3d.html#c_tres"><img src="fotos/3d/consultorio-3-mini.jpg" alt="Consultorio 3 con sillón negro y sillón rosa" width="800" height="600" fetchpriority="low" decoding="async"><div class="lbl"><b>Consultorio 3</b><small>Ver en 3D</small></div></a>
           <div class="place"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg><div class="lbl"><b>Taller</b><small>Foto próximamente</small></div></div>
         </div>
+        <div class="ctas"><a href="consultorios-3d.html" class="btn btn-primary" data-mag><span class="mag">Recorrer en 3D</span></a></div>
       </div>
     </section>
 
